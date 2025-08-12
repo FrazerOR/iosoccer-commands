@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IOSoccer Commands</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-card">
+
+    <header>
+    <div class="iosoccer-icon-container">
+      <a href="https://www.iosoccer.com/server-manual" target="_blank" rel="noopener noreferrer">
+        <img src="resources/iosoccer-brand.png" alt="IOSoccer Logo" class="iosoccer-icon" />
+      </a>
+    </div>
+
+      <button id="darkModeToggle" aria-label="Toggle dark mode" class="toggle-switch">
+        <span class="switch-thumb"></span>
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="iosoccer">IOSoccer</button>
+      <button class="tab" data-tab="hidden">Hidden</button>
+      <button class="tab" data-tab="sourcemod">SourceMod</button>
+      <button class="tab" data-tab="favourites" title="Starred">★ Starred</button>
+    </nav>
+
+    <div class="controls">
+      <input id="searchInput" type="text" placeholder="Search commands..." autocomplete="off" />
+    </div>
+
+    <div id="tab-info" class="tab-info"></div>
+
+    <main>
+
+      <section id="tab-iosoccer" class="tab-content active">
+        <div class="table-wrapper">
+          <table id="iosoccer-table">
+            <thead>
+              <tr>
+                <th>cmd</th>
+                <th>default value</th>
+                <th>description</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-sourcemod" class="tab-content">
+        <div class="table-wrapper">
+          <table id="sourcemod-table">
+            <thead>
+              <tr>
+                <th>cmd</th>
+                <th>default value</th>
+                <th>description</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-hidden" class="tab-content">
+        <div class="table-wrapper">
+          <table id="hiddencvars-table">
+            <thead>
+              <tr>
+                <th>cmd</th>
+                <th>default value</th>
+                <th>description</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-favourites" class="tab-content">
+        <div class="table-wrapper">
+          <p>No favourites yet.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer-text">
+      Made by Frazer
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
