@@ -12,39 +12,56 @@
   --transition: 0.18s cubic-bezier(.4,0,.2,1);
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 100vh;
+  overflow: auto;
+  padding: 0.3em;
 }
 
 .main-card {
-  position: fixed;
-  top: 0;
+  width: 99vw;
+  max-width: none;
+  height: 98vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5em;
-  flex-direction: row;
+  margin-bottom: 0.8em;
+  flex-shrink: 0;
 }
 
 .iosoccer-icon-container {
-  width: 256px;
-  height: 73px;
+  width: min(256px, 25vw);
+  height: auto;
+  aspect-ratio: 256 / 73;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .iosoccer-icon {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: auto;
   display: block;
   border-radius: 8px;
 }
@@ -65,6 +82,7 @@ header {
   transition: background 0.3s ease, border-color 0.3s ease;
   user-select: none;
   margin-right: 30px;
+  flex-shrink: 0;
 }
 
 .switch-thumb {
@@ -127,28 +145,37 @@ body.dark .icon-moon {
   color: var(--card-bg);
 }
 
-h1 {
-  font-size: 1.6em;
-  font-weight: 700;
-  margin: 0;
-  letter-spacing: -1px;
+.tabs {
+  display: flex;
+  gap: 0.5em;
+  flex-shrink: 0;
+  margin-bottom: 0.5em;
 }
 
 .tab {
   background: var(--tab-bg);
   border: none;
   border-radius: var(--radius);
-  padding: 0.6em 1.5em;
-  font-size: 1.08em;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
   color: var(--text);
   cursor: pointer;
   transition: background var(--transition), color var(--transition);
   outline: none;
-  margin-bottom: 0.6em;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.8em;
 }
 
-.tab-info{
-  padding-left: 20px;
+.tab-info {
+  padding: 0.5em 0;
+  font-size: 0.9em;
+  flex-shrink: 0;
+  line-height: 1.4;
 }
 
 .tab.active {
@@ -160,7 +187,8 @@ h1 {
   display: flex;
   gap: 0.7em;
   align-items: center;
-  margin-bottom: 0.6em;
+  margin-bottom: 0.8em;
+  flex-shrink: 0;
 }
 
 #searchInput {
@@ -168,9 +196,10 @@ h1 {
   padding: 0.7em 1.1em;
   border-radius: var(--radius);
   border: 1.5px solid var(--border);
-  font-size: 1.08em;
+  font-size: 1em;
   background: var(--tab-bg);
   transition: border var(--transition), background var(--transition);
+  height: 2.8em;
 }
 
 #searchInput:focus {
@@ -179,16 +208,30 @@ h1 {
   outline: none;
 }
 
+body.dark #searchInput:focus {
+  background: #2a3441;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .tab-content {
   display: none;
-  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   position: relative;
   animation: fadeIn 0.2s;
-  margin-top: 8px;
 }
 
 .tab-content.active {
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
 
 @keyframes fadeIn {
@@ -203,53 +246,22 @@ h1 {
 }
 
 .table-wrapper {
-  overflow-x: hidden;
-  overflow-y: auto;
-  max-height: 75vh;
-  width: 100%;
-  min-width: 0;
+  flex: 1;
+  overflow: auto;
   border-radius: var(--radius);
   background: var(--tab-bg);
-  padding: 0;
   scrollbar-width: thin;
   scrollbar-color: var(--accent) var(--tab-bg);
-}
-
-  .table-wrapper {
-    max-height: 46vh !important;
-  }
-  .tab-info{
-    font-size: 12px;
-  }
-
-
-@media (min-width: 400px) and (max-width: 500px) {
-  .table-wrapper {
-    max-height: 55vh;
-  }
-  .tab-info{
-    font-size: 15px;
-  }
-}
-
-@media (min-width: 950px) and (min-height: 1080px) {
-  .table-wrapper {
-    max-height: 75vh !important;
-  }
-  .tab-info{
-    font-size: 16px !important;
-  }
+  min-height: 200px;
+  width: 100%;
 }
 
 .command-table {
   width: 100%;
-  min-width: 350px;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 1.05em;
+  border-collapse: collapse;
+  font-size: 0.95em;
   background: none;
   table-layout: fixed;
-  bottom: 30px;
 }
 
 .command-table th,
@@ -260,7 +272,7 @@ h1 {
   word-break: break-word;
   white-space: normal;
   vertical-align: middle;
-  border-radius: 0 !important;
+  line-height: 1.4;
 }
 
 .command-table th {
@@ -273,32 +285,68 @@ h1 {
   cursor: default;
   user-select: none;
   border-bottom: 2px solid var(--accent);
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  border-radius: 0;
-  margin: 0;
 }
 
-.command-table th:hover,
-.command-table thead th:hover {
+.command-table th:hover {
   background-color: var(--accent-light) !important;
   cursor: default;
 }
 
-.command-table th:nth-child(1),
-.command-table td:nth-child(1) {
-  min-width: 250px;
-  white-space: normal !important;
-  overflow-wrap: break-word !important;
-  word-break: break-word !important;
-  overflow: visible;
-  text-overflow: clip;
+#tab-iosoccer .command-table,
+#tab-sourcemod .command-table,
+#tab-hidden .command-table {
+  table-layout: fixed;
 }
 
-.command-table th:nth-child(2),
-.command-table td:nth-child(2) {
+#tab-iosoccer .command-table th:nth-child(1),
+#tab-iosoccer .command-table td:nth-child(1),
+#tab-sourcemod .command-table th:nth-child(1),
+#tab-sourcemod .command-table td:nth-child(1),
+#tab-hidden .command-table th:nth-child(1),
+#tab-hidden .command-table td:nth-child(1) {
+  width: 30%;
+}
+
+#tab-iosoccer .command-table th:nth-child(2),
+#tab-iosoccer .command-table td:nth-child(2),
+#tab-sourcemod .command-table th:nth-child(2),
+#tab-sourcemod .command-table td:nth-child(2),
+#tab-hidden .command-table th:nth-child(2),
+#tab-hidden .command-table td:nth-child(2) {
+  width: 20%;
+}
+
+#tab-iosoccer .command-table th:nth-child(3),
+#tab-iosoccer .command-table td:nth-child(3),
+#tab-sourcemod .command-table th:nth-child(3),
+#tab-sourcemod .command-table td:nth-child(3),
+#tab-hidden .command-table th:nth-child(3),
+#tab-hidden .command-table td:nth-child(3) {
+  width: 50%;
+}
+
+#tab-favourites .command-table {
+  table-layout: fixed;
+}
+
+#tab-favourites .command-table th:nth-child(1),
+#tab-favourites .command-table td:nth-child(1) {
   width: 15%;
-  white-space: normal;
-  overflow-wrap: break-word;
+}
+
+#tab-favourites .command-table th:nth-child(2),
+#tab-favourites .command-table td:nth-child(2) {
+  width: 25%;
+}
+
+#tab-favourites .command-table th:nth-child(3),
+#tab-favourites .command-table td:nth-child(3) {
+  width: 20%;
+}
+
+#tab-favourites .command-table th:nth-child(4),
+#tab-favourites .command-table td:nth-child(4) {
+  width: 40%;
 }
 
 .star-btn {
@@ -313,6 +361,9 @@ h1 {
   padding: 0;
   line-height: 1;
   display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  text-align: center;
 }
 
 .star-btn.fav {
@@ -330,6 +381,10 @@ body.dark {
   --tab-active: #60a5fa;
   --tab-active-text: #232a36;
   --border: #334155;
+}
+
+body.dark .main-card {
+  background: var(--card-bg);
 }
 
 body.dark .command-table th {
@@ -351,6 +406,7 @@ body.dark .table-wrapper {
   scrollbar-color: #4a90e2 #1e2430;
 }
 
+/* Scrollbar styles */
 .table-wrapper::-webkit-scrollbar {
   width: 12px;
   height: 12px;
@@ -389,11 +445,83 @@ body.dark .table-wrapper::-webkit-scrollbar-thumb:hover {
   text-align: center;
   font-size: 0.8rem;
   color: rgba(173, 173, 173, 0.4);
-  margin: 15px 0 5px 0;
+  margin: 0.5em 0 0 0;
   user-select: none;
   font-style: italic;
+  flex-shrink: 0;
 }
 
-.footer {
-  flex-shrink: 0;
+@media (max-width: 768px) {
+  body {
+    padding: 0.2em;
+  }
+  
+  .main-card {
+    width: 99.5vw;
+    height: 98vh;
+    padding: 0.8em;
+  }
+  
+  .tabs {
+    flex-wrap: wrap;
+  }
+  
+  .tab {
+    flex: 1 1 calc(50% - 0.25em);
+    min-width: 120px;
+    font-size: 0.9em;
+    padding: 0.5em 0.8em;
+    height: 2.6em;
+  }
+  
+  .iosoccer-icon-container {
+    width: min(200px, 30vw);
+  }
+  
+  #searchInput {
+    font-size: 0.9em;
+    height: 2.6em;
+  }
+  
+  .command-table {
+    font-size: 0.85em;
+  }
+  
+  .command-table th,
+  .command-table td {
+    padding: 0.5em 0.7em;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-card {
+    padding: 0.6em;
+    height: 98vh;
+  }
+  
+  .tab {
+    flex: 1 1 100%;
+    font-size: 0.85em;
+    padding: 0.4em 0.6em;
+    height: 2.4em;
+  }
+  
+  .iosoccer-icon-container {
+    width: min(160px, 35vw);
+  }
+  
+  .command-table th,
+  .command-table td {
+    padding: 0.4em 0.6em;
+  }
+  
+  .toggle-switch {
+    margin-right: 15px;
+  }
+  
+  #searchInput {
+    font-size: 0.85em;
+    height: 2.4em;
+    padding: 0.6em 0.8em;
+  }
 }
